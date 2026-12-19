@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Request professional installation · Terra Forms</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="request.js" defer></script>
+</head>
+<body>
+  <header><a href="https://forms.terraconnect.co.uk/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m5 11 11-5 11 5-11 5z M5 16l11 5 11-5 M5 21l11 5 11-5" /></svg>Terra Forms</a><a href="https://forms.terraconnect.co.uk/docs/">Installation guide ↗</a></header>
+  <main>
+    <section>
+      <small>TERRA CONNECT &nbsp; / &nbsp; INSTALLATION</small>
+      <h1>Let us install your form.</h1>
+      <p>Tell us about your website. We’ll email you a quote for setup, embedding and delivery testing.</p>
+      <ul>
+        <li>Install on your own hosting</li>
+        <li>Connect email or Terra Desk</li>
+        <li>Check the form on desktop and mobile</li>
+      </ul>
+      <p>Terra Forms is free. Professional installation is optional. We’ll agree the price with you before any work starts.</p>
+      <a href="https://forms.terraconnect.co.uk/">← Back to the free builder</a>
+    </section>
+    <div class="card">
+      <h2>Request an installation quote</h2>
+      <form id="request" method="post">
+        <div class="row">
+          <label>First name<input name="first_name" autocomplete="given-name" required maxlength="70" pattern=".*\S.*"></label>
+          <label>Last name<input name="last_name" autocomplete="family-name" required maxlength="70" pattern=".*\S.*"></label>
+        </div>
+        <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        <label>Website <span>(optional)</span><input name="site" maxlength="200" placeholder="example.com" autocapitalize="none" spellcheck="false"></label>
+        <label>What do you need help with?
+          <select name="kind"><option>Install a new form</option><option>Connect an existing form</option><option>Set up email or Terra Desk</option><option>Set up payments</option><option>Other installation help</option></select>
+        </label>
+        <label>Project details <span>(optional)</span><textarea name="notes" rows="3" maxlength="1200" placeholder="Tell us about your form, website platform or hosting provider."></textarea></label>
+        <input type="text" name="website_check" hidden aria-hidden="true" tabindex="-1" autocomplete="off">
+        <p>Keep passwords, keys and customer data out of this request. Terra Connect will use your details to respond. <a href="/privacy-policy/">Privacy policy</a></p>
+        <button type="submit" disabled>Request a quote →</button>
+        <noscript>Please enable JavaScript or email hello@terraconnect.co.uk.</noscript>
+      </form>
+      <p id="status" role="status" tabindex="-1" aria-live="polite"></p>
+    </div>
+  </main>
+</body>
+</html>

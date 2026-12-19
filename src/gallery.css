@@ -1,0 +1,77 @@
+.stack .priceRow input[type='color'] {
+  height: 40px;
+  padding: 5px;
+  cursor: pointer;
+}
+.gallery .intro,
+.galleryHeading,
+.galleryPreview .intro {
+  flex-wrap: wrap;
+}
+.galleryHeading h2 {
+  margin: 0;
+}
+.gallerySearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0e1a30;
+  border: 1px solid #354964;
+  width: min(320px, 100%);
+  padding-left: 12px;
+  border-radius: 12px;
+}
+.gallerySearch input {
+  padding-left: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+}
+.galleryFilters {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 16px 0 22px;
+}
+.galleryFilters button {
+  padding: 9px 13px;
+}
+.galleryFilters small,
+.gallery .libraryActions button:last-child {
+  margin-left: auto;
+}
+.galleryFilters [aria-pressed='true'] {
+  background: #a8daff;
+  color: #0b2037;
+}
+.galleryPreview {
+  max-width: 840px;
+  margin: auto;
+}
+.galleryPreview iframe {
+  margin-top: 18px;
+}
+.gallery .libraryActions button {
+  padding: 10px 14px;
+}
+.gallery .thumbnail {
+  height: 182px;
+}
+.gallery .libraryCard:hover {
+  border-color: #668fb5;
+}
+@media (max-width: 560px) {
+  .gallery .intro,
+  .galleryPreview .intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .galleryFilters button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .gallerySearch {
+    width: 100%;
+  }
+}

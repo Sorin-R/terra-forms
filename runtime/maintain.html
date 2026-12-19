@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Terra Forms Manager</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #0a1324;
+      color: #e8f1ff;
+      font: 15px/1.55 system-ui;
+      margin: 0;
+      padding: 6vh 16px;
+    }
+    main {
+      max-width: 660px;
+      margin: auto;
+      padding: clamp(18px, 5vw, 40px);
+      background: #132139;
+      border: 1px solid #304665;
+      border-radius: 20px;
+    }
+    small {
+      color: #82c7ff;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+    }
+    h1 {
+      margin: 8px 0;
+      font-size: 27px;
+    }
+    h2 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    p,
+    li {
+      color: #c4d4eb;
+    }
+    input,
+    button {
+      border: 1px solid #405b7a;
+      background: #223857;
+      color: inherit;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font: inherit;
+      max-width: 100%;
+      margin: 5px 2px 5px 0;
+    }
+    input {
+      width: 100%;
+      background: #0b192e;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:disabled {
+      opacity: 0.52;
+      cursor: default;
+    }
+    .primary {
+      background: #a7dcff;
+      color: #0b2037;
+    }
+    section {
+      border-top: 1px solid #34506f;
+      margin-top: 18px;
+      padding-top: 8px;
+    }
+    #notice {
+      color: #9ae5d6;
+      white-space: pre-line;
+    }
+    main {
+      overflow-wrap: anywhere;
+    }
+    #review {
+      white-space: pre-line;
+    }
+    #ledger h2 {
+      margin: 0;
+    }
+    #ledgerTop,
+    .orderTop,
+    .orderBottom,
+    #pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    #ledgerTop {
+      margin-top: 8px;
+    }
+    #ledger button {
+      font-size: 14px;
+      padding: 9px 12px;
+    }
+    #ledger p {
+      font-size: 14px;
+      margin: 6px 0 12px;
+    }
+    #ledger .filters {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    #ledger .filters button {
+      padding: 6px 10px;
+      font-size: 13px;
+      border-radius: 18px;
+    }
+    .filters button[aria-pressed='true'] {
+      border-color: #94cfff;
+      color: #bce3ff;
+      background: #1a4369;
+    }
+    #orders article {
+      background: #0d1b31;
+      border: 1px solid #304665;
+      border-radius: 13px;
+      margin-top: 10px;
+      padding: 14px;
+    }
+    .orderTop strong {
+      font-variant-numeric: tabular-nums;
+      font-size: 17px;
+    }
+    #ledger .orderRef {
+      font:
+        14px ui-monospace,
+        monospace;
+      color: #bce3ff;
+      letter-spacing: 0.035em;
+    }
+    #ledger .when {
+      color: #b6c9df;
+      font-size: 13px;
+      margin: 6px 0;
+    }
+    .orderState {
+      font-size: 13px;
+      color: #ffd48a;
+    }
+    .delivered .orderState {
+      color: #77e3c6;
+    }
+    .held .orderState {
+      color: #ffb6a6;
+    }
+    #feedback {
+      color: #95e9db;
+    }
+    #pager {
+      margin-top: 12px;
+    }
+    #pager[hidden] {
+      display: none;
+    }
+    #ledger button:focus-visible,
+    #ledger input:focus-visible {
+      outline: 3px solid #92cdfc;
+      outline-offset: 2px;
+    }
+
+    body:has(#hub:not([hidden])) main {
+      max-width: 1000px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #hub .head,
+    #hub .strip,
+    #hub nav,
+    #find {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    #hub h1 {
+      margin: 2px 0 12px;
+      letter-spacing: -0.03em;
+    }
+    #hub h2 {
+      margin: 0;
+    }
+    #hub p {
+      margin: 5px 0 10px;
+      font-size: 14px;
+    }
+    #stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0 22px;
+    }
+    #stats button {
+      border-radius: 14px;
+      text-align: left;
+      background: linear-gradient(135deg, #1b3658, #142641);
+      padding: 15px;
+      margin: 0;
+      line-height: 1.4;
+    }
+    #stats span {
+      font-size: 13px;
+      color: #c3d5eb;
+    }
+    #stats b {
+      font-size: 27px;
+      display: block;
+      color: #acdfff;
+      font-variant-numeric: tabular-nums;
+    }
+    #stats button:nth-child(3) b {
+      color: #80e5cc;
+    }
+    #stats button:nth-child(4) b {
+      color: #ffd499;
+    }
+    #hub nav {
+      gap: 3px;
+      justify-content: flex-start;
+    }
+    #nav button {
+      background: transparent;
+      border-color: transparent;
+      color: #c3d5eb;
+      padding: 8px 10px;
+      margin: 0;
+    }
+    #nav button[aria-pressed='true'] {
+      color: #b5e3ff;
+      background: #213e5d;
+      border-color: #46769e;
+    }
+    #hub button:hover {
+      border-color: #96c9f5;
+    }
+    #hub button {
+      font-size: 14px;
+    }
+    #hub :focus-visible {
+      outline: 2px solid #a1d9ff;
+      outline-offset: 2px;
+    }
+    #hub .tile,
+    #pair,
+    #prefs {
+      background: #0e1b31;
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid #304866;
+      margin-top: 10px;
+      min-width: 0;
+    }
+    #hub .tile strong {
+      font-size: 16px;
+    }
+    #hub .caption,
+    #hub .meta {
+      display: block;
+      color: #acc0da;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    #hub .meta {
+      margin-top: 6px;
+    }
+    #hub .flag {
+      color: #8ce6cd;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    #hub .warn {
+      color: #ffc68b;
+    }
+    #hub .chosen {
+      border-color: #83c7fe;
+      background: #152c46;
+    }
+    #hub .quiet {
+      border: 0;
+      background: transparent;
+      color: #a4cbf0;
+    }
+    #find input {
+      flex: 1;
+      min-width: 160px;
+    }
+    #scope {
+      border: 1px solid #405b7a;
+      border-radius: 10px;
+      background: #0b192e;
+      color: inherit;
+      padding: 12px;
+      font: inherit;
+      max-width: min(100%, 280px);
+    }
+    #managerMessage {
+      color: #98e2cf;
+      margin: 8px 0;
+      white-space: pre-line;
+    }
+    #hub .bodycopy {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-top: 12px;
+      border-top: 1px solid #2c4362;
+      padding-top: 12px;
+    }
+    #tools {
+      border-top: 1px solid #405b7a;
+      padding-top: 16px;
+      margin-top: 24px;
+    }
+    #tools > button {
+      margin-right: 8px;
+    }
+    #hub .caption {
+      overflow-wrap: anywhere;
+    }
+    #tools h2 {
+      margin-top: 0;
+    }
+    @media (max-width: 650px) {
+      #stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+        margin-bottom: 14px;
+      }
+      #stats button {
+        padding: 10px 12px;
+      }
+      #stats b {
+        font-size: 22px;
+      }
+      #hub nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+      }
+      #find input,
+      #scope {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+      #hub .tile {
+        padding: 13px;
+      }
+      #hub h1 {
+        font-size: 24px;
+      }
+    }
+    #security,
+    #secretPanel {
+      background: #0e1c32;
+      border: 1px solid #34506f;
+      border-radius: 16px;
+      padding: 18px;
+      margin: 12px 0;
+      overflow-wrap: anywhere;
+    }
+    #security label,
+    #access label {
+      display: block;
+      margin: 8px 0;
+    }
+    #security input {
+      max-width: 440px;
+      display: block;
+    }
+    #secretText {
+      display: block;
+      white-space: pre-wrap;
+      font: 15px/1.65 monospace;
+      user-select: all;
+      color: #a4f2df;
+      overflow-wrap: anywhere;
+    }
+    #qr {
+      max-width: 100%;
+      height: auto;
+    }
+    #log {
+      max-height: 235px;
+      overflow: auto;
+      padding: 0;
+      list-style: none;
+    }
+    #log li {
+      border-bottom: 1px solid #34506f;
+      padding: 7px 0;
+    }
+    #embedDialog {
+      width:min(1140px,96vw); max-width:96vw; max-height:94dvh; padding:0;
+      border:1px solid #415976; border-radius:20px; background:#132139; color:#e8f1ff;
+      overflow:auto; overscroll-behavior:contain; box-shadow:0 24px 80px #02091799;
+      font-size:14px; overflow-wrap:anywhere; color-scheme:dark;
+    }
+    #embedDialog::backdrop { background:#040b19cc; backdrop-filter:blur(5px) }
+    #embedDialog header, #embedDialog .fitRow {
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap
+    }
+    #embedDialog header { padding:15px 24px; border-bottom:1px solid #304665 }
+    #embedDialog header div { min-width:0; flex:1 }
+    #embedDialog h2 { margin:0; font-size:21px }
+    #embedDialog h3 { font-size:15px; margin:0 }
+    #embedDialog p { margin:6px 0 10px; font-size:13px }
+    #embedDialog .embedGrid { display:grid; grid-template-columns:minmax(340px,2fr) minmax(0,3fr) }
+    #embedDialog .share, #embedDialog .demo { min-width:0; padding:22px }
+    #embedDialog .demo { background:#0e1b31 }
+    #embedDialog select, #embedDialog textarea, #embedLink {
+      width:100%; padding:10px; border-radius:9px; color:#dbeaff; background:#0a1528;
+      font:inherit; border:1px solid #405b7a; margin:6px 0
+    }
+    #embedDialog textarea { resize:vertical; font:12px/1.5 monospace; display:block }
+    #embedDialog ol { padding-left:20px; margin:8px 0; font-size:13px }
+    #embedDialog li+li { margin-top:5px }
+    #embedDialog a { color:#a7dcff }
+    #embedDialog button { padding:8px 12px }
+    #embedDialog button[aria-pressed="true"] { background:#264b70; border-color:#8ec9fb }
+    #embedDialog :focus-visible { outline:2px solid #a1d9ff; outline-offset:2px }
+    #embedDialog label { font-weight:600; display:block }
+    #embedDialog .embedRule { border-top:1px solid #304665; margin:16px 0 12px }
+    #embedDialog input[type=checkbox] { width:auto; margin-right:6px; accent-color:#a7dcff }
+    #embedDialog #fitLabel { font-size:13px }
+    #embedStatus { color:#9ae5d6; min-height:22px; margin-top:6px }
+    #embedPreview { border:0; width:100%; display:block; height:clamp(360px,60dvh,540px);
+      margin:14px auto 0; border-radius:12px; background:white }
+    #embedPreview.compact { max-width:375px }
+    @media(max-width:810px){
+      #embedDialog .embedGrid { grid-template-columns:minmax(0,1fr) }
+      #embedDialog header, #embedDialog .share, #embedDialog .demo { padding:14px }
+      #embedDialog header { position:sticky; top:0; background:#132139; z-index:1 }
+      #embedDialog h2 { font-size:17px }
+    }
+  </style>
+  <main>
+    <div id="intro">
+      <small>TERRA FORMS / PRIVATE ACCESS</small>
+      <h1>Terra Forms Manager</h1>
+      <p id="hint">Checking this installation…</p>
+    </div>
+    <form id="access" hidden>
+      <label
+        >Administrator setup code<input
+          required
+          type="password"
+          autocomplete="off"
+          id="code"
+          placeholder="From MAINTENANCE-CODE.txt"
+      /></label>
+      <label
+        >Administrator email<input
+          required
+          type="email"
+          autocomplete="username"
+          id="email"
+          maxlength="254"
+      /></label>
+      <label
+        ><span id="passLabel">Password</span
+        ><input
+          required
+          type="password"
+          autocomplete="current-password"
+          id="pass"
+          minlength="15"
+          maxlength="256"
+      /></label>
+      <label
+        >Recovery code<input id="recovery" required autocomplete="off" type="password"
+      /></label>
+      <label
+        >Two-factor code (if enabled)<input
+          id="pin"
+          type="password"
+          autocomplete="one-time-code"
+          placeholder="Authenticator or unused recovery code"
+      /></label>
+      <button class="primary" id="enter">Sign in</button>
+      <button type="button" id="forgot">Forgot password?</button>
+    </form>
+    <section id="secretPanel" hidden>
+      <h2 id="secretTitle"></h2>
+      <p id="secretHelp"></p>
+      <canvas id="qr" hidden></canvas>
+      <code id="secretText"></code>
+      <button id="dismiss">Done</button>
+    </section>
+    <p role="status" id="notice"></p>
+    <div id="hub" hidden>
+      <div class="head">
+        <div>
+          <small>YOUR SERVER</small>
+          <h1>Terra Forms Manager</h1>
+        </div>
+        <div>
+          <button id="owner">Security</button> <button id="reloadHub">Refresh all</button>
+          <button id="lock">Lock</button>
+        </div>
+      </div>
+      <section id="security" hidden>
+        <small>THIS INSTALLATION</small>
+        <h2>Administrator security</h2>
+        <p id="summary"></p>
+        <label
+          >Current password<input type="password" autocomplete="current-password" id="currentPass"
+        /></label>
+        <label
+          >Fresh authenticator code<input
+            id="verify"
+            type="password"
+            autocomplete="one-time-code"
+            placeholder="Wait for a new six-digit code"
+        /></label>
+        <p id="factorHint" hidden>
+          Lost your phone? Use an unused recovery code here to turn off two-factor authentication.
+        </p>
+        <button id="factor" class="primary"></button>
+        <button id="makePair">Create pairing code</button>
+        <button id="replaceCodes">Replace recovery codes</button>
+        <details>
+          <summary>Change password</summary>
+          <label
+            >New password<input
+              id="nextPass"
+              type="password"
+              minlength="15"
+              autocomplete="new-password"
+              placeholder="At least 15 characters"
+          /></label>
+          <button id="change">Save password</button>
+        </details>
+        <p>
+          Changing passwords or two-factor settings closes other sessions. Use Revoke managers to
+          end linked access.
+        </p>
+        <button id="revoke">Revoke managers</button>
+        <button id="logoutAll">Sign out all devices</button>
+        <details>
+          <summary>Security history</summary>
+          <ul id="log"></ul>
+        </details>
+        <button id="closeSecurity">Close security</button>
+      </section>
+      <div id="stats"></div>
+      <p id="problems" class="warn"></p>
+      <div class="head">
+        <nav id="nav" aria-label="Manager sections"></nav>
+        <button class="primary" id="linkForm">+ Link form</button>
+      </div>
+      <section id="pair" hidden>
+        <h2>Link an installation</h2>
+        <p>
+          Use the private address from the other form’s Install tab. Only enter a server you
+          control. The code goes to that address for verification.
+        </p>
+        <label
+          >Other form’s maintenance address<input
+            id="address"
+            type="url"
+            placeholder="https://example.com/booking/maintain.php"
+            autocomplete="off"
+        /></label>
+        <label
+          >Other form’s pairing code<input
+            type="password"
+            id="otherCode"
+            autocomplete="off"
+            placeholder="From Security on the other form"
+        /></label>
+        <p>
+          Use a one-time pairing code within five minutes. With Manager 3.6 on both forms, access
+          continues until you disconnect the form or revoke access.
+        </p>
+        <button id="pairSave" class="primary">Verify and link</button>
+        <button id="pairCancel">Cancel</button>
+      </section>
+      <div id="managerMessage" role="status"></div>
+      <div id="find">
+        <input
+          type="search"
+          aria-label="Search manager"
+          placeholder="Search forms or references"
+          id="query"
+        /><select id="scope" aria-label="Filter by form"></select>
+      </div>
+      <div id="results"></div>
+      <button id="more" hidden>Show more</button>
+      <div id="prefs" hidden>
+        <h2>Submission history</h2>
+        <p>
+          Each form keeps its last 200 delivery records for up to 30 days, cleaned on access. Answer
+          storage is optional. Files are excluded. Payment records follow their own retention rules.
+        </p>
+        <div id="retention"></div>
+        <h2>Manager access</h2>
+        <p>
+          Bookmark this page. Sign in with the administrator account. Open Security for optional
+          two-factor authentication. Only encrypted links are saved on the main form’s server. This
+          dashboard locks after 15 minutes of inactivity.
+        </p>
+        <p>Disconnecting a form keeps it online and preserves its records. Account recovery revokes incoming Manager connections.</p>
+      </div>
+    </div>
+
+    <div id="tools" hidden>
+      <h2 id="title"></h2>
+      <p id="info"></p>
+      <button id="backup">Back up project</button><button id="check">Run diagnostics</button>
+      <section id="ledger" hidden aria-label="Payments">
+        <div id="ledgerTop">
+          <h2>Payments</h2>
+          <button id="refresh">View payments</button>
+        </div>
+        <p>
+          Look up a checkout and recover a missed delivery. Records are normally kept for seven
+          days. Paid orders awaiting delivery stay here until resolved.
+        </p>
+        <div id="history" hidden>
+          <input
+            type="search"
+            aria-label="Search payment references"
+            id="refSearch"
+            placeholder="Search by reference or provider"
+          />
+          <div class="filters" id="filters" aria-label="Payment status"></div>
+          <div role="status" id="feedback"></div>
+          <div id="orders"></div>
+          <div id="pager" hidden>
+            <button id="prevPage">Previous</button><span id="pageCount"></span
+            ><button id="nextPage">Next</button>
+          </div>
+          <p>
+            Times are local. Status reflects the last payment check. Check your provider for refunds
+            and disputes.
+          </p>
+        </div>
+      </section>
+      <section>
+        <h2>Update this installation</h2>
+        <p>
+          Use only a JSON update you generated yourself. SMTP and API settings stay on this server.
+          Back up the current project first.
+        </p>
+        <input type="file" accept=".json" aria-label="Choose update" id="file" />
+        <p id="review"></p>
+        <button class="primary" id="apply" disabled>Apply update</button>
+      </section>
+      <section id="restore" hidden>
+        <h2>Previous version</h2>
+        <p id="old"></p>
+        <button id="undo">Restore previous version</button>
+      </section>
+    </div>
+  </main>
+  <dialog id="embedDialog" aria-labelledby="embedTitle">
+    <header>
+      <div><small>EMBED FORM</small><h2 id="embedTitle"></h2></div>
+      <button type="button" id="closeEmbed" autofocus>Close</button>
+    </header>
+    <div class="embedGrid">
+      <div class="share">
+        <label for="embedPlatform">Where will you add the form?</label>
+        <select id="embedPlatform"></select>
+        <ol id="embedSteps"></ol>
+        <a id="embedHelp" target="_blank" rel="noopener noreferrer">Platform guide ↗</a>
+        <div class="embedRule"></div>
+        <div class="fitRow">
+          <label for="embedCode">Embed code</label>
+          <label id="fitLabel"><input id="fitHeight" type="checkbox" />Automatic height</label>
+        </div>
+        <p id="fitHelp"></p>
+        <textarea rows="4" id="embedCode" spellcheck="false" readonly></textarea>
+        <button type="button" class="primary" id="copyEmbed">Copy embed code</button>
+        <div class="embedRule"></div>
+        <label for="embedLink">Direct link</label>
+        <input id="embedLink" readonly />
+        <div class="fitRow">
+          <button type="button" id="copyLink">Copy direct link</button>
+          <a id="openPublic" target="_blank" rel="noopener noreferrer">Open live form ↗</a>
+        </div>
+        <div id="embedStatus" role="status"></div>
+      </div>
+      <div class="demo">
+        <div class="fitRow"><h3>Live preview</h3>
+          <div role="group" aria-label="Preview size">
+            <button id="embedDesktop" type="button">Desktop</button>
+            <button id="embedPhone" type="button">Mobile</button>
+          </div>
+        </div>
+        <p>Try the fields here. Submissions and checkout are disabled in this preview.</p>
+        <iframe title="Form preview" id="embedPreview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+        <p>After publishing, check both screen sizes. If your editor blocks embeds, add a button using the direct link.</p>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    const $ = (id) => document.getElementById(id)
+    let session = '',
+      revision = '',
+      update = null
+    const note = (t) => ($('notice').textContent = t)
+    let rows = [],
+      filter = 'all',
+      page = 0
+    const statuses = {
+      all: 'All',
+      pending: 'Pending',
+      held: 'Awaiting delivery',
+      delivered: 'Delivered',
+      incomplete: 'Incomplete',
+    }
+    function element(parent, tag, text, cls) {
+      const node = document.createElement(tag)
+      if (cls) node.className = cls
+      node.textContent = text
+      parent.append(node)
+      return node
+    }
+    function renderPayments() {
+      const search = $('refSearch').value.trim().toLowerCase()
+      const hits = rows.filter(
+        (r) => r.id.toLowerCase().includes(search) || r.provider.includes(search),
+      )
+      $('filters').replaceChildren()
+      for (const [key, label] of Object.entries(statuses)) {
+        const count = key === 'all' ? hits.length : hits.filter((r) => r.status === key).length
+        if (key === 'incomplete' && !count && filter !== key) continue
+        const btn = element($('filters'), 'button', label + ' · ' + count)
+        btn.setAttribute('aria-pressed', String(key === filter))
+        btn.onclick = () => {
+          filter = key
+          page = 0
+          renderPayments()
+          $('filters').querySelector('[aria-pressed=true]').focus()
+        }
+      }
+      const matches = hits.filter((r) => filter === 'all' || r.status === filter)
+      const pages = Math.ceil(matches.length / 6)
+      page = Math.max(0, Math.min(page, pages - 1))
+      $('pager').hidden = pages < 2
+      $('prevPage').disabled = page === 0
+      $('nextPage').disabled = page + 1 >= pages
+      $('pageCount').textContent = 'Page ' + (page + 1) + ' of ' + pages
+      const orders = $('orders')
+      orders.replaceChildren()
+      if (!matches.length)
+        element(orders, 'p', rows.length ? 'No matching checkouts.' : 'No checkouts yet.')
+      for (const r of matches.slice(page * 6, page * 6 + 6)) {
+        const ref = r.id.slice(0, 8).toUpperCase()
+        const item = element(orders, 'article', '', r.status)
+        const head = element(item, 'div', '', 'orderTop')
+        element(head, 'strong', r.total)
+        element(head, 'span', ref, 'orderRef')
+        const provider = r.provider === 'paypal' ? 'PayPal' : 'Stripe'
+        element(
+          item,
+          'p',
+          provider +
+            ' · ' +
+            (r.live ? 'Live' : 'Test') +
+            ' · ' +
+            new Date(r.created).toLocaleString(undefined, {
+              dateStyle: 'medium',
+              timeStyle: 'short',
+            }),
+          'when',
+        )
+        const bottom = element(item, 'div', '', 'orderBottom')
+        element(
+          bottom,
+          'b',
+          {
+            pending: 'Payment unconfirmed',
+            incomplete: 'Checkout did not start',
+            held: 'Paid · Awaiting delivery',
+            delivered: 'Paid · Delivered',
+          }[r.status],
+          'orderState',
+        )
+        if (r.status === 'pending' || r.status === 'held') {
+          const retry = r.status === 'held'
+          const btn = element(
+            bottom,
+            'button',
+            retry ? 'Retry delivery' : 'Check payment',
+            retry ? 'primary' : '',
+          )
+          btn.onclick = () => {
+            if (
+              retry &&
+              !confirm(
+                'Retry outstanding delivery for ' +
+                  ref +
+                  '? Check your inbox or API first in case delivery succeeded without a response. This will not charge the customer.',
+              )
+            )
+              return
+            run(retry ? 'retryDelivery' : 'verifyPayment', r.id)
+          }
+        }
+        if (r.delivery && ['held', 'delivered'].includes(r.status)) {
+          const destinations = []
+          if (r.delivery !== 'email')
+            destinations.push(
+              (r.delivery === 'custom' ? 'API' : 'Terra Desk') +
+                (r.forwarded ? ' received' : ' unconfirmed'),
+            )
+          if (['email', 'both'].includes(r.delivery))
+            destinations.push(r.sent ? 'Email accepted' : 'Email unconfirmed')
+          element(item, 'p', destinations.join(' · '), 'when')
+        }
+        if (r.confirmation)
+          element(
+            item,
+            'p',
+            r.confirmation === 'sent'
+              ? 'Confirmation email sent.'
+              : 'Customer email ' +
+                  (r.confirmation === 'skipped'
+                    ? 'skipped.'
+                    : 'unconfirmed. Check your mail service.'),
+          )
+      }
+    }
+    function showPayments(data) {
+      if (data.rows) {
+        rows = data.rows
+        $('refresh').textContent = 'Refresh'
+        $('history').hidden = false
+        $('feedback').textContent = ''
+      } else {
+        const row = data.row
+        rows = rows.map((r) => (r.id === row.id ? row : r))
+        const ref = row.id.slice(0, 8).toUpperCase()
+        $('feedback').textContent =
+          ref +
+          ' · ' +
+          (data.check === 'approved'
+            ? 'PayPal approval found. Payment has not been captured. Check the approval webhook before asking for another payment.'
+            : data.check
+              ? 'Payment unconfirmed. Check the provider before asking for another payment.'
+              : row.status === 'held'
+                ? 'Paid. Check your destinations before retrying delivery.'
+                : 'Payment and delivery confirmed.')
+      }
+      note('')
+    }
+    $('refresh').onclick = () => run('payments')
+    $('refSearch').oninput = () => {
+      page = 0
+      renderPayments()
+    }
+    $('prevPage').onclick = () => {
+      page--
+      renderPayments()
+    }
+    $('nextPage').onclick = () => {
+      page++
+      renderPayments()
+    }
+    /* MANAGER */
+    async function run(action, id) {
+      if (busy) return
+      const ledgerAction = ['payments', 'verifyPayment', 'retryDelivery'].includes(action)
+      if (ledgerAction) $('feedback').textContent = 'Checking…'
+      const code = session
+      const payload = {
+        action,
+        id,
+        code,
+        revision,
+        update: action === 'apply' || action === 'review' ? update : null,
+      }
+      const controls = document.querySelectorAll('button,input')
+      const enabled = Array.from(controls).filter((i) => !i.disabled)
+      enabled.forEach((i) => (i.disabled = true))
+      note('Checking…')
+      try {
+        $('hub').inert = true
+        if (primary && active !== home) await call(primary, 'checkSession')
+        const r = await fetch(active, {
+          method: 'POST',
+          referrerPolicy: 'no-referrer',
+          signal: AbortSignal.timeout(90000),
+          credentials: 'omit',
+          redirect: 'error',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        })
+        const data = await r.json()
+        if (r.status === 401 && active === home) return lockDashboard()
+        if (!r.ok) throw Error(data.error || 'Check the form installation.')
+        if (ledgerAction) {
+          showPayments(data)
+          const target = forms.find((f) => f.url === active)
+          if (target) {
+            target.payments = rows
+            renderHub()
+          }
+          return
+        }
+        if (action === 'review') {
+          $('review').textContent = data.summary
+          update = payload.update
+          note('Review the update below before applying it.')
+          return
+        }
+        if (action === 'backup') {
+          const a = document.createElement('a')
+          a.href = URL.createObjectURL(
+            new Blob([JSON.stringify(data.project, null, 2)], { type: 'application/json' }),
+          )
+          a.download = 'project.json'
+          a.click()
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+          note('Project downloaded. Keep your recovery codes separately.')
+          return
+        }
+        if (action === 'diagnose') {
+          note(data.report)
+          return
+        }
+        session = code
+        revision = data.revision
+        update = null
+        $('file').value = ''
+        $('review').textContent = ''
+        $('code').value = ''
+        $('intro').hidden = true
+        $('title').textContent = data.summary
+        $('info').textContent = 'Version ' + revision.slice(0, 10)
+        $('access').hidden = true
+        $('tools').hidden = false
+        $('ledger').hidden = !data.payments
+        $('restore').hidden = !data.previous
+        $('old').textContent = data.previous || ''
+        if (action === 'open' && data.manager) {
+          primary = { url: home, code, revision }
+          $('hub').hidden = false
+          armLock()
+          await task(() => refreshHub(data))
+        } else if (primary) {
+          const target = forms.find((f) => f.url === active)
+          if (target) {
+            target.revision = data.revision
+            target.info = data
+            target.title = data.title
+            renderHub()
+          }
+        }
+        note(
+          action === 'open'
+            ? 'Signed in.'
+            : action === 'apply'
+              ? 'Update applied. Check the published form.'
+              : 'Previous version restored.',
+        )
+      } catch (e) {
+        if (ledgerAction) {
+          $('feedback').textContent = e.message || 'Refresh the payment list.'
+          note($('history').hidden ? $('feedback').textContent : '')
+          return
+        }
+        update = null
+        note(e.message || 'Check the installation and try again.')
+      } finally {
+        $('hub').inert = false
+        enabled.forEach((i) => (i.disabled = false))
+        if (primary && !forms.length) $('linkForm').disabled = true
+        if (ledgerAction) renderPayments()
+        $('apply').disabled = !update
+      }
+    }
+    $('lock').onclick = lockDashboard
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) location.reload()
+    })
+    $('file').onchange = async () => {
+      const f = $('file').files[0]
+      $('apply').disabled = true
+      update = null
+      $('review').textContent = ''
+      if (!f || f.size > 6000000) return note('Choose a Terra Forms update under 6 MB.')
+      try {
+        update = JSON.parse(await f.text())
+        await run('review')
+      } catch {
+        note('Choose the JSON from Generate update.')
+      }
+    }
+    $('backup').onclick = () => run('backup')
+    $('check').onclick = () => run('diagnose')
+    $('apply').onclick = () => {
+      if (update && confirm('Replace the current design and keep a rollback copy?')) run('apply')
+    }
+    $('undo').onclick = () => {
+      if (confirm('Restore the previous design?')) run('restore')
+    }
+  </script>
+</html>

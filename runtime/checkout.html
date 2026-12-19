@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Payment status</title>
+<style>
+*{box-sizing:border-box}body{display:grid;min-height:100svh;margin:0;place-items:center;background:#0c172b;color:#edf6ff;font:16px/1.55 system-ui}
+main{background:#142440;padding:clamp(24px,6vw,44px);border:1px solid #345071;border-radius:20px;width:min(92%,490px);box-shadow:0 20px 60px #070f1e66}
+small{font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;font-weight:700;color:#83dfd6}
+h1{font-size:1.65rem;line-height:1.2;margin:16px 0}p{color:#ccdbed;white-space:pre-wrap;overflow-wrap:anywhere}
+button{background:#acdcff;color:#112742;border:none;border-radius:10px;font:inherit;font-weight:650;cursor:pointer;padding:11px 16px}
+</style>
+<main aria-live="polite"><small>Secure checkout</small><h1>Checking payment…</h1><p>Wait for confirmation before leaving this page.</p><p id="ref"></p><button hidden>Check status</button></main>
+<script src="./checkout.js" defer></script></html>

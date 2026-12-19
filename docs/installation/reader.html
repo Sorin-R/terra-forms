@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Terra Forms installation guide</title>
+<meta name="description" content="Create and install a Terra Forms form on your website. Follow illustrated steps for PHP, email, payments, Terra Desk, APIs and administrator access.">
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#091427;--paper:#101f36;--text:#c8d8ee;--hl:#f1f7ff;--line:#283d59;--accent:#78e2cf;--link:#9ed6ff;--muted:#92abc8;--bar:74px}body{margin:0;font:16px/1.6 "Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg)} a{color:var(--link);text-underline-offset:3px}a:hover{color:var(--accent)}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #53cfc3;outline-offset:3px}header{background:#0c192e;position:sticky;top:0;z-index:8;border-bottom:1px solid var(--line)}header>div,.layout{max-width:1340px;margin:auto;display:flex}header>div{height:var(--bar);align-items:center;gap:18px;padding:0 36px}.brand{display:inline-flex;align-items:center;gap:11px;color:var(--hl);font-size:19px;letter-spacing:-.6px;font-weight:700;text-decoration:none;white-space:nowrap}.mark{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;color:#103447;background:linear-gradient(135deg,#71e1cd,#9cbfff)}.version{font-size:14px;border-left:1px solid #415875;padding-left:16px;color:var(--muted)}.fill{flex:1}.action,#menu,dialog button{font-size:14px;font-weight:650;text-decoration:none;color:var(--hl);border-radius:10px;border:1px solid #385273;padding:8px 15px;background:#182c47}.action.start{background:var(--link);border-color:transparent;color:#0b2340}.action:hover,#menu:hover{background:var(--accent);color:var(--bg)}#menu{display:none}
+nav{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));overflow:auto;scrollbar-width:thin;scrollbar-color:#365370 transparent;border-right:1px solid var(--line);padding:0 22px 52px 30px;width:324px;flex:none}.find{position:sticky;top:0;background:var(--bg);padding:26px 0 11px}.find input{padding:11px 13px;border:1px solid #344d6e;border-radius:10px;background:#0f2037;width:100%;font-size:15px}.find input::placeholder{color:#a3b8d2}nav h3,.kicker{font-size:11px;letter-spacing:1.55px;text-transform:uppercase;color:var(--accent);font-weight:700}nav h3{margin:20px 10px 8px}nav a{display:flex;gap:10px;text-decoration:none;color:#bfd1e6;line-height:1.4;font-size:14px;padding:8px 10px;border-radius:8px;align-items:baseline}nav small{color:var(--muted);font:12px Consolas,monospace}nav a:hover{background:#102840}nav a[aria-current]{background:#1a3852;color:#e8f6ff;font-weight:650}nav a[aria-current] small{color:var(--accent)}
+main{min-width:0;flex:1;padding:42px clamp(30px,5vw,84px) 85px;background:radial-gradient(ellipse 95% 320px at 85% 0,#142946,transparent)}
+article{scroll-margin-top:110px;max-width:815px;margin:auto;display:none;overflow-wrap:anywhere}article.on{display:block}.kicker{display:flex;align-items:center;gap:14px;margin-bottom:12px}.kicker i{width:29px;height:1px;background:#45716f}h1,h2,strong{color:var(--hl)}h1{font-size:clamp(32px,3.5vw,45px);line-height:1.13;letter-spacing:-.04em;margin:0 0 18px}h2{margin:1.5em 0 .55em;line-height:1.3;font-size:22px;letter-spacing:-.02em}p{margin:0 0 1em}body:not(:has(.on)) main{min-height:100vh}.lead{font-size:18px;color:#b5cbe3;max-width:72ch}.content{display:flow-root}.step,aside,.check{display:flex;gap:14px;margin:17px 0;align-items:start}.step b,aside b{display:grid;place-items:center;flex:none;background:#1c3a56;color:#ace1ff;width:28px;height:28px;border-radius:9px;font-size:14px}aside{clear:both;border:1px solid #275451;padding:16px 18px;border-radius:13px;background:#102c36;color:#d5efeb}aside b{background:var(--accent);color:#0b2530;border-radius:50%}aside.warn{background:#2b2630;border-color:#604b36;color:#fee3c5}aside.warn b{background:#ffc37d}.check input{accent-color:#67d7c1;height:19px;width:19px;flex:none;margin:4px 1px}.check{cursor:pointer}
+figure{margin:25px 0}figure.side{float:right;width:39%;max-width:298px;margin:6px 0 20px 26px}figure.compact{max-width:460px;margin-inline:auto}figure button{padding:0;border:0;border-radius:13px;background:none;display:block;position:relative;cursor:zoom-in;width:100%}figure img{display:block;border-radius:13px;width:100%;border:1px solid #355270}figure button span{position:absolute;bottom:12px;right:12px;background:#0c1b32e6;color:#fff;border:1px solid #547599;padding:0 8px;border-radius:7px}figcaption{font-size:13px;color:var(--muted);line-height:1.4;margin:9px 0 0}dialog{padding:10px;border:1px solid #486580;border-radius:16px;max-width:97vw;background:var(--paper)}dialog::backdrop{background:#030a16e8}dialog img{display:block;max-width:92vw;max-height:80vh;object-fit:contain}dialog button{display:block;margin:0 0 8px auto}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.5;margin:16px 0 24px}td,th{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}td:first-child,th:first-child{width:34%;font-weight:600;color:var(--hl)}th{background:#172b47;color:var(--link);font-size:14px}td{background:#0e1d32}code,pre{font: .91em/1.55 Consolas,"Courier New",monospace}code{color:#aae8e4;background:#152f3f;padding:1px 3px;border-radius:4px}pre{background:#101f37;padding:15px 19px;border:1px solid #2c4667;border-radius:12px;white-space:pre-wrap;color:#b0e9de;overflow-wrap:anywhere}.nextprev{clear:both;display:flex;justify-content:space-between;gap:25px;margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}.nextprev a{font-weight:650;text-decoration:none}.nextprev a:last-child{text-align:right}
+[hidden],.print{display:none!important}
+@media screen and (max-width:940px){nav{position:fixed;left:0;z-index:6;width:min(94vw,370px);background:var(--bg);display:none;box-shadow:20px 0 70px #0009}nav.open{display:block}#menu{display:block}.version{display:none}header>div{padding:0 18px;gap:10px}}
+@media screen and (max-width:600px){:root{--bar:62px}header>div{padding:0 12px;gap:7px}.brand{font-size:16px;gap:7px}.mark{width:29px;height:29px;border-radius:8px}.mark svg{width:20px}.action,#menu{padding:7px 9px;font-size:13px}.action.start,.long{display:none}main{padding:27px 17px 50px}.lead{font-size:17px}h1{font-size:30px}td,th{padding:10px 7px;font-size:14px}figure.side{float:none;width:82%;max-width:345px;margin:20px auto}.step,aside,.check{gap:10px}.nextprev{font-size:14px}.kicker{font-size:10px;letter-spacing:1px;gap:8px}pre{font-size:12px;padding:11px}}
+@page{size:A4;margin:0}
+@media print{
+:root{color-scheme:light;--hl:#122c47;--text:#233e56;--link:#165c90;--muted:#47617a;--line:#c8d8e6;--accent:#007766}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+header,nav,dialog,.nextprev,figure button span{display:none!important}.print{display:inline!important}
+body,main,.layout{background:white;display:block;max-width:none;padding:0;margin:0}
+body{font:11.5pt/1.45 'Segoe UI',Arial,sans-serif}
+article,article.on{display:block;width:210mm;height:297mm;max-width:none;break-after:page;position:relative;padding:13mm 17mm 17mm;margin:0}article:last-child{break-after:auto}
+.paperhead,.paperfoot{display:flex!important;justify-content:space-between;align-items:center;color:var(--muted);font-size:9pt;letter-spacing:1px}
+.paperhead{padding-bottom:3mm;margin-bottom:6mm;border-bottom:1px solid var(--line)}.brand{font-size:14pt}.mark{width:29px;height:29px;border-radius:8px}.mark svg{width:20px}
+.paperfoot{position:absolute;bottom:10mm;left:17mm;right:17mm;border-top:1px solid var(--line);padding-top:2.5mm}.paperfoot a{text-decoration:none;letter-spacing:0}
+.kicker{margin-bottom:2mm;font-size:8.5pt}.kicker i{background:#128374}h1{font-size:25pt;line-height:1.14;margin:0 0 3.5mm}h2{font-size:14.2pt;margin:4.3mm 0 2mm}.lead{font-size:12pt;color:#35536e;line-height:1.4;margin-bottom:4mm}p,.step,aside,.check{margin:3.1mm 0;gap:3mm}.lead:first-child{margin-top:0}
+article[data-page=dashboard] figure img{max-height:84mm}article[data-page=checkout] figure img{max-height:84mm}.step b,aside b{background:#e0eff9;color:#125985;border-radius:6px;width:23px;height:23px;font-size:10pt}aside,aside.warn{padding:3mm 3.5mm;border:0;border-left:3px solid var(--accent);background:#eaf7f4;color:#17483d;border-radius:0;font-size:10.6pt}aside b{display:none}aside.warn{border-color:#cf791b;background:#fff3e3;color:#68401a}
+table{margin:3mm 0;font-size:10.6pt;line-height:1.33}th,td{padding:2.1mm 3mm}td{background:#f6f9fc}th{background:#dfeefa}
+pre{padding:3mm 4mm;margin:3mm 0;border:1px solid #d2deeb;border-radius:5px;font-size:10pt;line-height:1.32}code,pre{background:#edf3f8;color:#164b67}code{padding:0}
+figure{margin:3.5mm auto}figure img{border:0;max-height:87mm;width:auto;max-width:100%;margin:auto;border-radius:6px}figure.side{width:37%;margin:1.5mm 0 4mm 6mm}figure.side img{max-height:112mm}figure.compact{max-width:109mm}figure.compact img{max-height:79mm}figcaption{font-size:9pt;text-align:center;margin-top:1.6mm;line-height:1.28}a{text-decoration:none;font-weight:600}
+article[data-page=start] figure img{max-height:62mm}article[data-page=start] table{font-size:10pt}article[data-page=start] td{padding:1.5mm 3mm}
+}
+</style></head>
+<body>
+<header><div><a class="brand" href="https://forms.terraconnect.co.uk/">BRAND_MARK</a><span class="version">Installation guide · 3.6</span><span class="fill"></span><button id="menu" aria-controls="topics" aria-expanded="false">Topics</button><a class="action" href="Terra-Forms-Installation-Guide.pdf?v=3.6" download><span class="long">Download </span>PDF ↓</a><a class="action start" href="https://forms.terraconnect.co.uk/" target="_blank" rel="noopener">Open generator ↗</a></div></header>
+<div class="layout"><nav id="topics" aria-label="Guide chapters"><div class="find"><input id="search" type="search" placeholder="Search the guide…" aria-label="Search the guide"></div>LINKS_HERE<p hidden id="none">No matching topics. Try email, Stripe or login.</p></nav>
+<main id="read">SECTIONS_HERE</main></div><dialog aria-label="Larger screenshot"><button>Close ×</button><img alt=""></dialog>
+<script>
+const find=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const chapters=all("article"),nav=find('nav'),links=all('nav a'),search=find('#search'),box=find('dialog'),menu=find('#menu')
+function showMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))}
+function filter(){
+ const words=search.value.trim().toLowerCase().split(/\s+/)
+ const hits=links.map((link,i)=>{const body=(chapters[i].textContent+' '+link.textContent).toLowerCase();return !(link.hidden=!words.every(w=>body.includes(w)))})
+ find('#none').hidden=hits.some(Boolean)
+ all('nav h3').forEach(h=>{let t=h.nextElementSibling;while(t?.matches('a[hidden]'))t=t.nextElementSibling;h.hidden=!t?.matches('a')})
+}
+function go(){
+ let i=chapters.findIndex(c=>c.dataset.page===location.hash.slice(1));if(i<0)i=0
+ search.value='';filter();showMenu(false)
+ chapters.forEach((c,j)=>{c.classList.toggle('on',i===j);links[j].removeAttribute('aria-current')})
+ links[i].setAttribute('aria-current','page')
+ document.title=(i?chapters[i].querySelector('h1').textContent+' · ':'')+'Terra Forms installation guide'
+ if(nav.clientHeight&&(links[i].offsetTop<nav.scrollTop+80||links[i].offsetTop>nav.scrollTop+nav.clientHeight-50))nav.scrollTop=links[i].offsetTop-140
+ window.scrollTo(0,0)
+}
+menu.onclick=()=>showMenu(!nav.classList.contains('open'))
+window.addEventListener('hashchange',go)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')showMenu(false)})
+search.oninput=filter
+search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();find('nav a:not([hidden])')?.click()}}
+for(const a of all('a[href^="#"]'))a.onclick=()=>{if(a.hash===location.hash)go();showMenu(false)}
+for(const b of all('.zoom'))b.onclick=()=>{const img=b.querySelector('img');find('dialog img').src=img.src;find('dialog img').alt=img.alt;box.showModal()}
+box.onclick=()=>box.close()
+go()
+</script>
+<noscript><style>article{display:block}nav{display:none}</style></noscript>
+</body></html>

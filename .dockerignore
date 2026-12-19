@@ -1,0 +1,16 @@
+*
+!package*.json
+!tsconfig.json
+!index.html
+!LICENSE
+!THIRD-PARTY-NOTICES.txt
+!src/
+!src/**
+!runtime/
+!runtime/**
+!tests/
+!tests/**
+!serve.mjs
+**/.env*
+**/*.key
+**/*.pem

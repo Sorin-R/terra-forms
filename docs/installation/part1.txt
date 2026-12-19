@@ -1,0 +1,172 @@
+#Getting started
+@start|Terra Forms installation guide
+Build a form in your browser, install it on your own website and check where the answers arrive. Start with the email example or choose your route below.
+%home|My forms is where you start. Choose Contact for your first installation.
++Choose your route
+|I want to|Start here
+|Collect names, emails and messages|[Build a contact form](#build) and follow the PHP steps
+|Collect a small document or image|[Forms with file uploads](#uploads)
+|Collect quotes or show a price|[Quote requests](#quotes) and [PDF estimates](#estimate)
+|Take a one-time payment|[Payment setup](#checkout) before downloading
+|Keep my existing website design|[Connect an existing form](#existing)
+|Use Terra Desk, chat or an API|[Delivery choices](#delivery) and [private connections](#desk)
+|Manage installed forms|[Create an administrator](#admin) or [link forms](#pair)
+|Run my own application server|[Node.js installation](#node)
+>Open [Terra Forms](https://forms.terraconnect.co.uk/) in a separate tab. For your first test, use a new folder and an inbox you control. You can complete the email example without Terra Desk or a payment account.
+@prepare|What you need before you start
+The generator makes files for your website. Your hosting account runs the installed form, your email provider sends its messages and your payment provider handles checkout.
++For the simplest installation
+1 Have a website with HTTPS and PHP 8.2 or later. Ask your host to enable OpenSSL and mbstring. You also need cURL for payments, Turnstile and HTTPS forwarding.
+2 Check that you can open both your website’s public folder and its parent folder. On Hostinger, the public folder is normally called ~public_html~. If you only have a page editor, see [other hosting options](#embed).
+3 For email delivery, have your mailbox login, outgoing mail server, secure port and mailbox password or app password ready. Enter these on your own server during installation.
+4 Choose an unused folder. Back up your site before changing an existing page. Keep the old form available until your test passes.
++Follow the example
+|Name in the guide|Replace with your own value
+|~https://example.com~|The HTTPS domain that will run your form
+|~contact-test~|A new folder for this installation
+|~forms@example.com~|Your authorised sending mailbox
+|~office@example.com~|The inbox that should receive enquiries
+!Keep your ZIP and both code files private. They give access to setup. Never send them to a visitor, paste them into page code or put them in a public folder.
+@build|Build a contact form
+Start here for a normal enquiry, support request or callback form. The Contact template already includes the three fields needed for a quick delivery test.
+%fields|The left panel edits your form. The preview shows what a visitor will see.
+1 Open [Terra Forms](https://forms.terraconnect.co.uk/). Under *Start from a template*, choose *Contact*. A new editor opens with the title *Get in touch*.
+2 In *Fields*, change *Form title* to “Contact our team”. Keep *Full name*, *Email address* and *How can we help?* for this test.
+3 Select a field to change its label or make it required. Keep the customer's address as an Email field so the business can reply to the visitor.
+4 Select *Save draft*. Then select *Export JSON* and store the project somewhere safe. Drafts belong to this browser. Import the JSON to continue on another device.
+>For a basic form, go to [Choose delivery](#delivery). The editor preview helps you check the layout. Send your first real test from the installed website.
+@templates|Choose a template or start blank
+Pick the closest starting point. Each template becomes an editable project. Your choice of delivery and installation works the same way across the gallery.
+%gallery|Use the gallery filters, search and Preview to find a layout before selecting Use template.
+1 On *My forms*, choose *Browse templates*. Search for a service, select *Preview*, then *Use template*. For a custom form, choose *Blank* on My forms.
+2 Under *Fields*, pick an input type and click *Add*. Use a date for an appointment request, a phone field for a callback, a select for one choice or checkboxes for several.
+3 Select each field. Set its label, *Required* and *Half width* as needed. For choice fields, enter one option per line. Check the order on a phone.
+4 Use a stable *Field key*, such as ~first_name~. Start with a lowercase letter and use lowercase letters, digits or underscores, up to 40 characters. Give every field a different key.
+!A booking form collects a request. Confirm availability before promising a time. Payment forms cannot include uploads. Use a separate, appropriately protected process for files.
+@uploads|Build a form with attachments
+Use a separate form for supporting documents or images. In this example, the business receives a short description and a small file by email.
+1 On My forms, choose *Contact* and change the title to “Send a supporting document”. Keep the customer’s email address and the message field.
+2 Under *Fields*, select *File upload* in the input list and click *Add*. Select the new field and name it “Supporting document”. Turn on *Required* only if the form cannot be processed without it.
+3 Open *Security → Advanced*. Under *Allowed attachments*, choose PDF only, JPEG and PNG only, or all three. Explain the limit beside the field in the form description.
+4 If you need an acknowledgement, add a *Checkbox* with clear wording. For a list of preferences, use *Checkbox group*. Test both checked and unchecked answers.
+5 Choose *Email only* in Delivery. Follow [the PHP steps](#download), then send one harmless test file to a controlled inbox. Confirm the attachment arrives and the visitor’s email appears as the reply address.
++Before you share the form
+The form supports one upload field with a 1 MB maximum. Try a file larger than the limit and confirm the form rejects it. For an API destination, confirm how the receiver handles the attachment before accepting customer files.
+!File type checks cannot establish that a file is harmless. Limit uploads to trusted senders or arrange malware scanning. Keep uploads separate from payment forms and avoid collecting unnecessary sensitive documents.
+@design|Style and protect your form
+Change the appearance under Style. Set visitor checks under Security. Administrator sign-in has separate [security controls](#security).
+%Style|Style controls for a hosted form.|side
++Appearance
+1 Select *Style*. Start with a preset or enter your own colours for the background, fields, text, button and button text. Try ~#155cc8~ or ~rgb(21 92 200)~.
+2 Choose a typeface, corner radius and field spacing. Check the phone preview for clipped labels and readable contrast.
+3 Use *Custom CSS* only if needed. Expand *Supported CSS* and stay within the listed rules. A connected existing form keeps its website styles.
++Spam protection
+4 Open *Security*. Start with *Recommended*. It adds a short wait and duplicate checks. A fast test submission can be rejected. Wait for the displayed minimum time and use fresh details.
+5 Choose *Advanced* for custom limits or Cloudflare Turnstile. If enabled, register the form and website hostnames with your widget. Enter site and secret keys during private setup. Test the installed page, including any existing form.
+>During setup, review the limit per IP address. A whole office can share one address. Adjust carefully if legitimate visitors are blocked.
+@delivery|Choose delivery
+Open Delivery and choose a destination. For the first contact form, select Email only and keep the submission method set to Website form.
+%Delivery|Delivery settings in the editor.|side
++Where should answers go?
+*Email only* sends an enquiry through your mailbox to one fixed business inbox. No Desk account is required.
+*Terra Desk only* forwards to a matching private Desk form. This package sends no mailbox notification. Replies use the sending account configured in Desk.
+*Terra Desk and email* sends to both. Use one email sender to avoid duplicate notifications. See [Connect Terra Desk](#desk).
+*Custom API* sends the answers to your own HTTPS receiver. See [Custom integrations](#api).
++Who will submit?
+1 Choose *Website form* for a visitor-facing page. Leave *Existing website origin* blank unless you are connecting your own HTML form.
+2 Keep *Collect a one-time payment* off for an ordinary enquiry. For paid orders, configure [checkout](#checkout) before downloading.
+3 Save your draft. Go to [Download the package](#download) or customise the emails first.
+@emails|Business and confirmation emails
+For forms with email delivery, you can edit the message your team receives and separately send a confirmation to the visitor.
+%mail-editor|The email editor previews the selected message with example answers.
+1 Under *Delivery*, select *Email only* or *Terra Desk and email*. Open *Email templates* and choose *Business*. Set a clear subject and include the enquiry details using the available field placeholders.
+2 Select *Customer*. Enable *Send a confirmation email* only if you want the visitor to receive a separate message. Choose the visitor’s address under *Customer email field*.
+3 Write a short acknowledgement and say when to expect a reply. Check the preview. Avoid copying sensitive answers into a confirmation. Save your project.
+4 Test with two inboxes you control. Confirm your inbox gets the enquiry, the visitor gets one confirmation and replying to the enquiry addresses the visitor. Replies to the confirmation go to the sending mailbox.
+!A hidden or empty customer email field skips confirmation. A confirmation failure does not cancel the original enquiry. Check the business inbox before testing again.
+#Install on your website
+@download|Download the PHP package
+This example installs into a new folder on shared hosting. If you plan to charge customers, set up [payments](#checkout) before this step.
+%Install|The PHP platform and folder fields appear under Install.|side
+1 Select *Install* or *Get code*. Under *Server platform*, choose *PHP · Hostinger shared hosting*.
+2 Enter ~contact-test~ in *Installation folder*. Use a new name for each installation. Leave out slashes and the domain.
+3 In *Form server origin*, enter ~https://example.com~ using your real domain. Include ~www~ if your website uses it. Leave out the folder and trailing slash.
+4 For a normal embed, select *HTML* under *Code format*. Select *Link* for a standalone address. You can still decide later how to display the installed form.
+5 Click *Download ZIP* once and extract it on your computer. Keep the package together. Each download generates different codes.
++Check the download
+Look for ~public_html~, ~terra-forms-private~, ~INSTALL-CODE.txt~, ~MAINTENANCE-CODE.txt~, ~install.txt~ and ~project.json~. A payment package also contains ~PAYMENTS.md~.
+>Complete both setup steps within seven days of download. If Download ZIP is disabled, correct the warning above the button first.
+@upload|Upload the two folders
+In Hostinger, open Websites, choose the correct website and open File Manager. Use the Home folder or hosting-plan access to reach the folder containing public_html.
++Match this folder layout
+~Your domain folder
+~├── public_html/
+~│   ├── your existing website files
+~│   └── contact-test/
+~│       ├── index.php    form visitors open
+~│       ├── form.js      browser behaviour
+~│       ├── submit.php   receives the answers
+~│       ├── setup.php    one-time installer
+~│       └── maintain.php administrator sign-in
+~└── terra-forms-private/
+~    └── contact-test/    all private files and subfolders
+1 On your computer, open the extracted ZIP. Upload the whole *terra-forms-private* folder beside *public_html*. If that private parent already exists, copy only the new *contact-test* folder into it.
+2 Open the extracted *public_html* folder. Upload only its *contact-test* folder into the website’s existing *public_html*. Keep every file inside. Some packages have extra files. Private APIs have no public form page.
+3 Verify both folders have exactly the same final name. Check there is no extra ~public_html/public_html~ or nested ~contact-test/contact-test~.
+!Keep the ZIP, codes and project files on your computer. Never move the private folder into public_html. If you cannot access the parent, ask the host for help before continuing.
+>Hostinger users can follow the [File Manager guide](https://www.hostinger.com/support/4548688-basic-actions-in-the-file-manager-in-hostinger/). Next, [unlock the installer](#setup).
+@setup|Unlock the installer
+Open the setup page on your own domain over HTTPS. The address below assumes the folder name contact-test. Substitute your own domain and folder.
+~https://example.com/contact-test/setup.php
+%emailstart|This screen asks for the installation code from your downloaded ZIP.|compact
+1 Open ~INSTALL-CODE.txt~ on your computer. Copy its contents into *Installation code* and select *Unlock setup*. Use the code from the exact ZIP you uploaded.
+2 Check the form title and *Website address*. The installer displays fields for your selected delivery method. If the options are wrong, check the package before entering any secrets.
+3 For email, follow [Mailbox settings](#smtp). For [Desk](#desk), [API](#api) or [payments](#checkout), complete those sections too. Keep the installer tab open.
+!~MAINTENANCE-CODE.txt~ creates the administrator later. It cannot unlock this installer. If the installer already says setup is complete, use the Manager address.
+@smtp|Connect the sending mailbox
+Enter these values in the installer on your website. The mailbox sends the message. The destination inbox receives it. They can be the same mailbox for a test.
+|Installer field|Example and meaning
+|SMTP host|~smtp.hostinger.com~ for Hostinger Email. Otherwise use your provider’s outgoing server.
+|Secure port|~465~ for implicit TLS or ~587~ for STARTTLS, as specified by your email provider.
+|Mailbox login|~forms@example.com~ or the full username your email provider supplies.
+|Mailbox password|The mailbox password or an app password if required. Keep it out of the editor and website code.
+|Send from|~forms@example.com~ or another sender your provider authorises for this login.
+|Deliver enquiries to|~office@example.com~ or the one inbox where the team reads enquiries.
+1 Check the mailbox details with your provider. Hosting and email can be supplied by different companies. For Hostinger Email, see [mailbox configuration](https://www.hostinger.com/support/1575756-how-to-get-email-account-configuration-details-for-hostinger-email/).
+2 Leave the visitor’s email in the form’s Email field. It supplies the reply address. Use the authorised business mailbox as the sender.
+3 Select *Test connection*. A successful check signs in without sending a message. For non-email destinations select *Check settings*. This checks format only.
+>Continue to [Finish and test](#test). If the wizard has payment fields, configure [Stripe](#stripe) or [PayPal](#paypal) before finishing.
+@test|Finish and test delivery
+A successful installer check confirms only the settings it tested. Use a real submission on the installed form to verify delivery.
+1 Review the destinations under *Review delivery*. Select *Edit* if needed. When everything is correct, click *Finish installation*. Wait for *Your form is ready*.
+2 Remove only ~setup.php~ from this installation’s public folder after success. Keep ~maintain.php~. Setup has locked and the saved configuration is in the private folder.
+3 For a normal website form, open the visitor address in a private browser window. Enter a name such as “Test Visitor”, a second email you control and a message with a unique reference.
+~https://example.com/contact-test/
+4 Wait for the minimum submission time, then select *Send enquiry* once. Expect the success message you set in the editor. For paid forms use the [sandbox test](#paytest) instead. Private chat and agent forms use the [API test](#chat).
+5 Open the destination inbox. Check the subject and answers. Click Reply and inspect the To field without sending. It should contain your test visitor’s address. Check the confirmation inbox and Desk if enabled.
+6 Create your [Manager account](#admin) now, before its one-time code expires. Verify the delivery record, then [embed the form](#embed).
+!Even a test submission can send real emails and create Desk entries. Use controlled addresses and test destinations. Check the records before retrying an uncertain delivery.
+@embed|Put the form on a page
+In Manager, choose *Forms → Embed form* on a public form. Pick your website editor.
+%embed34|Try Desktop and Mobile in the preview. Sending and checkout are disabled here.
+1 Click *Copy embed code*. Paste into an HTML block outside any existing form. For a button, use *Copy direct link* as the destination.
+2 Keep *Automatic height* on to fit changing fields. If your editor blocks scripts, turn it off and copy again. Some editors also need you to resize their outer box.
+3 Check your page on desktop and phone. Try the longest step and any errors. Publish and [test delivery](#test) from the page.
++Earlier installations
+Use *install.txt* in your original ZIP. A design update does not upgrade Manager. The generator also provides examples under *Install → Code format*.
+>Share only the public form address. Private API and chat forms have no embed button.
+@existing|Keep your existing form
+Use this route when you already have a working website layout. Terra Forms handles submissions and the website keeps its CSS.
+1 Copy the page into a staging environment first. In Terra Forms, create fields matching the existing inputs, including types, required flags and choice values.
+2 Under *Delivery*, select *Website form*. In *Existing website origin*, enter the exact page origin, for example ~https://www.example.com~. Do not add a path.
+3 In *Install*, set the form server origin and installation folder. Choose *Use my existing form* in *Code format*. Enter a CSS selector that identifies exactly one form.
+~<form id="contact">
+~  <input name="visitor" required>
+~  <input name="reply" type="email" required>
+~  <textarea name="question" required></textarea>
+~  <button type="submit">Send</button>
+~</form>
+4 For this example use ~#contact~ as the selector. Map Full name to ~visitor~, Email address to ~reply~ and How can we help? to ~question~. These are HTML name values.
+5 Download and [install the package](#upload). Disable the previous submit handler on the test page. Paste the generated script after the form. Keep the matching form.js and handler together.
+6 Send one unique test and check that you receive one enquiry. Test required fields and the Reply-To address. Switch the live page only when the test passes.
+!Keep the old page and script for rollback. Never put SMTP credentials or API keys into the browser script.

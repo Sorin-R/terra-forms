@@ -1,0 +1,133 @@
+#Quotes and payments
+@quotes|Quote requests and conditional steps
+Choose Quote request when you want to review a brief before pricing it. Choose Instant quote if visitors should see a calculated total.
+%steps-preview|In this example the customer chooses a service before moving to the next step.|compact
+1 Start with *Quote request*. Edit the service options, budget, timeline and project details to reflect your business. Keep the email address required.
+2 To split a long form, open *Fields → Steps & logic*. Choose *Split* before the first field of the new step. Name each step, for example Contact, Project and Review.
+3 For a conditional question, add a field such as “How many pages?” after Service. In *Steps & logic*, select that question, choose *Add rule* and set Service to match your website service option.
+4 With multiple rules, choose *All rules match* or *Any rule matches*. A rule can depend only on an eligible earlier field. Empty steps are skipped.
+5 Test both branches. Go back and change the service. Check that the hidden question no longer blocks submission or changes the quote. Then [choose delivery](#delivery).
+@estimate|Instant quotes and PDF downloads
+Start with Instant quote on My forms. Decide whether the visitor should request a quote, download an estimate or pay the full calculated total.
+%price|The estimate changes as you adjust quantities and extras. Check the arithmetic before publishing.
+1 Open *Fields → Instant quote*. Turn on *Show a live estimate*. Set the currency, base price and any option or quantity prices. Use zero for unused discounts and tax.
+2 Try a simple example. A £100 base plus two units at £25 each should show £150 with no discount or tax. Change the quantity and check the new total. Test hidden options too.
+3 For a PDF, enable *Downloadable PDF quotation*. Set business details, terms and validity. Choose a name field only if you want it printed. Click *Download sample PDF* and check the result.
+4 Select *Forward the calculated total* if your destination needs it. Reserve the key ~estimated_total~ for the calculated value. Test the receiving system.
+>Visitors can download an enabled PDF after a successful submission. The form does not email or archive the PDF automatically. To collect the full total, continue to [payment setup](#checkout).
+@checkout|Collect a single payment
+Use a payment form for a fixed fee or the full calculated quote. Start with a test installation. A payment form needs the Website form submission method and cannot include file uploads.
+%fees|A £1 test payment with both checkout providers available.
+1 Open *Delivery*. Choose where paid enquiries should arrive. Switch on *Collect a one-time payment*. Select *Stripe*, *PayPal* or both so customers can choose.
+2 For a fixed amount, use *Fixed price* and currency. Start with ~1.00~ GBP. With Instant quote enabled, the full estimate including discount and tax becomes the charge. Edit it under Fields.
+3 Keep *Payment environment* set to *Test · no real charges*. Use a new installation folder, for example ~pay-test~. [Download](#download) and [upload](#upload) the package. Open ~PAYMENTS.md~ before finishing setup.
+4 Register the [Stripe](#stripe) and/or [PayPal](#paypal) webhook. A webhook lets the payment provider report the result directly to your server, even if the customer closes the tab.
+!The form delivers answers after verified payment. Test orders can send actual email and Desk entries. Use controlled destinations. Checkout supports one-time payments only. Manage refunds with your provider.
+@stripe|Configure Stripe Checkout
+Keep the Stripe dashboard in a sandbox and the form set to Test. Use the endpoint printed in PAYMENTS.md for this installation.
++Create the event destination
+1 Open the [Stripe Dashboard](https://dashboard.stripe.com/). Select a sandbox. In *Workbench → Webhooks*, create an event destination for your account using snapshot events.
+2 Select only ~checkout.session.completed~ for this integration. Choose a webhook endpoint. Give it a recognisable name such as “Website payment test”.
+3 Enter the full payment URL. For the PHP example it is the address below. Leave the query string in place, activate the destination and save it.
+~https://example.com/pay-test/submit.php?payment=stripe
++Enter the two secrets on your own server
+|PHP setup field|Where to find the value
+|Stripe secret key|Sandbox API keys. Use the server key beginning ~sk_test_~. A publishable key beginning ~pk_test_~ will not work.
+|Stripe webhook signing secret|Open the saved webhook destination and reveal its signing secret beginning ~whsec_~. The destination ID beginning ~we_~ cannot verify a signature.
+4 Paste both values into the [setup wizard](#setup). On Node, use ~STRIPE_SECRET_KEY~ and ~STRIPE_WEBHOOK_SECRET~. If you selected both providers, [configure PayPal](#paypal) before finishing.
+>Keep the keys out of website scripts, screenshots and support messages. Follow [Stripe’s webhook guide](https://docs.stripe.com/webhooks) for the current dashboard steps. Next, [test the payment](#paytest).
+@paypal|Configure PayPal Checkout
+Use two sandbox identities. The Business account receives the order. The Personal account plays the customer at checkout.
+1 Sign in to [PayPal Developer](https://developer.paypal.com/dashboard/). Select *Sandbox → Apps & Credentials*. Create a REST app or open an existing sandbox app. Selecting a Business account here is expected.
+2 Under *Sandbox Webhooks*, choose *Add Webhook*. Enter the exact URL from ~PAYMENTS.md~. For the PHP example use the address below.
+~https://example.com/pay-test/submit.php?payment=paypal
+3 Select both events below and save. Copy the webhook ID from that app’s webhook list.
+|Event|What it tells the form
+|~CHECKOUT.ORDER.APPROVED~|The buyer approved the order. The server can now request capture.
+|~PAYMENT.CAPTURE.COMPLETED~|The capture completed. The server can verify the payment and delivery.
+4 In [setup](#setup), enter the app’s *PayPal client ID*, *PayPal client secret* and *PayPal webhook ID*. On Node, use ~PAYPAL_CLIENT_ID~, ~PAYPAL_CLIENT_SECRET~ and ~PAYPAL_WEBHOOK_ID~.
+5 Open *Testing Tools → Sandbox Accounts*. Open the *Personal* account details and locate its generated email and password. Use those only on the PayPal sandbox checkout screen.
+!~CHECKOUT.ORDER.COMPLETED~ cannot replace the approval event. Without approval delivery an order can stay unpaid. See [PayPal webhook events](https://developer.paypal.com/payment-methods/webhooks/) and [sandbox accounts](https://developer.paypal.com/tools/sandbox/accounts/).
+@paytest|Test payment and go live
+Finish the installer and create the administrator account. A successful setup check does not validate the merchant credentials. A sandbox checkout is the end-to-end test.
++Run a £1 sandbox order
+1 Open ~https://example.com/pay-test/~ on your server. Enter synthetic details and an email address you control. Confirm the price and test indicator. Click *Continue to checkout* once, then open the selected provider.
+2 For Stripe, verify test mode before using test Visa ~4242 4242 4242 4242~, a future expiry and a three-digit test CVC. For PayPal, use the Personal sandbox login. Stop if real payment details are requested.
+3 Return to the form. Look for payment confirmation and save the reference. In the provider dashboard confirm the payment completed and the webhook received a successful response.
+4 In *Manager → All payments*, match the amount, provider and reference. Check the destination once. Test each enabled provider separately. Use a fresh order to test cancellation. An unpaid order should not deliver the enquiry.
++Switch to live carefully
+5 Create a new package using *Live · real charges* and a new folder. Register its new webhook URLs in live mode and use matching live credentials. Check the price and destination before publishing the new link.
+!If the status is uncertain, save the reference and [check the order](#orders) before paying again. Keep the previous installation and webhook available for outstanding orders.
+>Use the [Stripe testing guide](https://docs.stripe.com/testing) or [PayPal sandbox guide](https://developer.paypal.com/tools/sandbox/accounts/) for test details.
+@orders|Check a payment safely
+The provider handles money. Manager shows what this installation verified and whether it delivered the enquiry. Use both records before retrying.
+%ledger-desktop|Example of a paid order awaiting delivery. Retry delivery concerns the enquiry, not a new purchase.
+1 Ask for the eight-character reference shown on the return page. In *Manager → All payments*, choose the correct form. Open payments, search for the reference and refresh.
+2 *Pending or Unconfirmed*. Check the provider’s order and webhook history. *Check payment* verifies status and amount. It cannot capture funds. For PayPal approval without capture, check [the approval event](#paypal).
+3 *Paid · Awaiting delivery*. Check the business inbox, Desk or API logs first. If a destination failed, fix it and choose *Retry delivery* only after confirming the enquiry is missing. A lost acknowledgement can hide an earlier success.
+4 *Paid · Delivered*. Confirm the destination received one copy. A delivery retry does not resend customer confirmations. For refunds or disputes, use the provider dashboard.
+>Payment history is temporary. Older records are normally pruned after seven days on later checkout traffic. Paid delivery problems are retained for recovery. Keep accounting records separately.
+#Manager and security
+@admin|Create the administrator
+Each installation includes its own Manager. You can link several installations to one dashboard. There is one owner account per installation in version 3.6.
+~https://example.com/contact-test/maintain.php
+%registration|Use the second code from your ZIP on this page.|compact
+1 Open the Manager address after completing PHP setup. For Node.js the address is ~/maintain~ at the app origin. Bookmark the exact address.
+2 Within seven days of download, copy the code from ~MAINTENANCE-CODE.txt~ into *Administrator setup code*. Enter your administrator email and a unique password of at least 15 characters.
+3 Click *Create administrator*. Save all eight recovery codes in a private password manager before selecting *Done*. They are shown once. The account email is a login identifier. No activation email is sent.
+4 Click *Lock*, then sign in with your email and password. Leave the two-factor field empty unless you have enabled it. Continue to [Manager](#dashboard) or [optional two-factor authentication](#security).
+@dashboard|Read your dashboard
+Use My forms in the generator to edit designs. Use Manager on your own website to check actual delivery, review retained answers and maintain installations.
+%manager-desktop|A Manager with three linked installations. The addresses shown are local test examples.
+|Section|How to use it
+|Forms|Choose a form, then *Manage form* to access its tools. Use *Refresh all* after a test.
+|Submissions|Check recent enquiries. Select *View answers* when storage was enabled before submission.
+|All payments|Select a payment form to check references and payment status. Totals can include test orders.
+|Delivery log|Check whether email or forwarding succeeded and investigate missing deliveries.
+|Settings|Manage answer storage for each installation and disconnect forms.
+>Seeing a count without message text is normal when answer storage is off. Read the original in the selected inbox or [enable future answer storage](#storage).
+@security|Optional two-factor authentication
+Two-factor authentication adds a rotating code from your phone when you sign in. It is optional. It protects the administrator dashboard and does not affect visitors.
+%account|Security controls apply to the installation whose Manager address you opened.
+1 Sign in to Manager. Select *Security* at the top, beside *Refresh all*. Have your recovery codes available before you start.
+2 Enter your current password. Choose *Set up two-factor authentication*. Open Google Authenticator or another app that supports time-based one-time codes.
+3 Add an account in the app. Scan the QR code or enter the displayed secret manually. Keep both private. Within five minutes, enter the current six digits and click *Confirm two-factor authentication*.
+4 Check the summary says two-factor authentication is on. Lock the dashboard and sign back in using a fresh code. Wait for the number to change before reusing the authenticator for another security action.
+>Open *Security history* to review recent events. *Sign out all devices* closes sessions on this installation. *Revoke managers* prevents previously linked dashboards from reconnecting.
+@recovery|Recover access
+Store the recovery codes away from the phone that holds your authenticator. Each code works once. Replace the set while you still have access.
+%signin|The sign-in screen after registration.|compact
++Lost your phone
+1 Sign in with your password and one unused recovery code in the two-factor field. Open *Security*. Enter the current password and a second unused recovery code to turn off two-factor authentication.
+2 Enrol your replacement device. Choose *Replace recovery codes* and store the new set. The old set becomes invalid.
++Forgot your password
+3 Choose *Forgot password?* and enter your owner email, a new password and one unused recovery code. If two-factor authentication is enabled, enter a fresh authenticator code too. This resets the password and revokes sessions and managers.
+!Six failed checks pause access for ten minutes. If you cannot meet the recovery requirements, contact your hosting administrator to assess a protected backup or separate installation. Keep the private storage intact. There is no central password reset service.
+@pair|Link multiple forms
+Choose one installed form as your main dashboard. For each additional form, first complete installation and create its own administrator. Both installations need the new pairing controls.
+%pair36|In the main dashboard, enter the other installation’s Manager address and temporary code.
+1 Sign in to the *other form’s Manager*. Open *Security*, enter its current password and a fresh authenticator code if enabled. Choose *Create pairing code*.
+2 Copy the other form’s address and one-time code. In your main dashboard click *+ Link form*. Paste both and select *Verify and link* within five minutes.
+3 Confirm the new form appears under *Forms*. Refresh, lock and sign back in. With Manager 3.6 on both forms, look for *Connected since* and *No expiry*. Active links upgrade automatically. Expired links need a new code.
+4 To remove a connection, choose *Settings → Disconnect*. The form stays installed. If the form was offline or the main dashboard was compromised, open Security on the linked form and choose *Revoke managers*. Account recovery also revokes incoming connections.
+>Forms in different folders on the same origin work without extra settings. For another origin, first allow the exact main dashboard origin using [MANAGER_ORIGIN](#node). Never share the owner password or setup code for pairing.
+@storage|Manage answers and backups
+A delivery record confirms what the server processed. The optional answer history stores a separate copy of the submitted content on that form’s server.
++Control what you retain
+1 Sign in to *Manager → Settings*. Locate the correct form by its full address. Select *Save future answers* and confirm only if your privacy notice and retention plan allow it.
+2 Send a new test. Open *Submissions*, choose the form and select *View answers*. Earlier submissions are not filled in retroactively.
+3 To remove retained answer copies, choose *Stop and erase saved answers*. Confirm only after checking your retention needs. Delivery records remain. Copies already delivered to mailboxes and other systems remain there too.
++Know the limits
+Manager keeps up to 200 recent delivery records per form for up to 30 days, cleaned on access. Payment processing may separately retain data needed to complete a payment or recover failed delivery.
++Protect a full backup
+4 Use *Back up project* for a design copy. Separately back up the entire private installation, credentials, access records and ~storage.key~ in encrypted storage. Test restoration on a private copy before depending on it.
+!A project JSON cannot restore accounts, credentials or payment records. Losing the storage key can make encrypted records unreadable. Anyone with access to the full server may also access the keys.
+@update|Update a form safely
+Use a project update for a design change on a compatible installation. To change the server software or payment environment, use a separate installation.
+%maintenance-mobile|The tools below a selected form.|side
+1 Open *Manager → Forms → Manage form*. Choose *Back up project*. Save this original copy first.
+2 In the generator choose *Import JSON*. Edit the original project. Keep the platform, folder, submission method, delivery, origin, Turnstile and checkout configuration unchanged.
+3 Open *Install → Update an installed form → Generate update*. Keep the update JSON separate from the project backup.
+4 Back in Manager, choose the update file. Read the review, confirm the target and select *Apply update*. Check the public page and send a controlled test. Refresh your embed script if its fields changed.
+5 If the change fails, choose *Restore previous version* when available. Test again. The control swaps the two most recent definitions.
+!A design update does not replace the runtime. Older forms retain their original sign-in method. For a software upgrade, install in a fresh folder, configure it and test before changing any live links.

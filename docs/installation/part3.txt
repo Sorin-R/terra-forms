@@ -1,0 +1,76 @@
+#Integrations and hosting
+@desk|Connect Terra Desk
+Choose this route if you want enquiries in your own Terra Desk inbox. You need access to the correct business in Desk and a matching private destination form.
+1 In the generator, finish the fields first. Select *Delivery → Terra Desk only* or *Terra Desk and email*. Keep *Website form* for a public form that visitors fill in.
+2 In Terra Desk, select the receiving business. Create and publish a private agent form for a normal website or agent enquiry. For a website chat submission use a private website chat form instead.
+3 Match the keys, types and allowed choices in both forms. Include a valid Email field for the customer and, if forwarding a price, a compatible ~estimated_total~ field. Choose *Terra Desk only* at the receiver to avoid duplicate notifications.
+4 Copy the private Desk form address and its form key. In the PHP installer enter *Terra Desk form URL* and *Terra Desk form key*. On Node use ~DESK_URL~ and ~DESK_KEY~. The URL looks like the example below with your own ID.
+~https://desk.example.com/f/<form-id>
+5 If using both destinations, also [connect SMTP](#smtp). Finish installation. Send one test with a unique reference. In Desk, open the correct business and check All messages and Needs review. Verify the customer address in the reply preview. For both destinations, check the mailbox too.
+!The setup check validates the API format. Only a submission proves delivery. Sending replies requires a configured sending account in Desk. Store the destination key only on the server.
+@chat|Website chat and AI agents
+Use these methods when another server collects answers. There is no public form page to embed. The calling application must keep the incoming key private.
+1 Choose *Website chat* for a chat assistant or create a project and select *Delivery → Submission method → Private AI Agent API*. For chat use *Private website chat API*. Remove website steps, pricing and payments.
+2 Match the fields to the information the assistant collects. For a chat quote, include the visitor’s name, email, request and optional conversation link. Collect the customer’s email separately from the business mailbox.
+3 Choose the destination. Download the package, upload it and run setup. Set *Incoming API key* to a fresh random value of 32–256 letters, numbers, dashes or underscores. On Node this is ~TERRA_FORM_KEY~.
+4 Give the assistant server this key and the submission URL below, replacing the domain and folder. Use ~Authorization: Bearer <incoming-key>~ on both requests. A GET should return the answers schema without creating an entry.
+~https://example.com/chat-test/submit.php
+5 Choose a server example in *Install → Code format*. POST JSON with a new UUID in ~submissionId~ and the confirmed customer fields in ~answers~. Verify routing and the reply address. On retries reuse the same UUID.
+>Keep the incoming key separate from the private Desk receiver key. If the chat already posts directly to Desk, use its private ~/f/~ address and key only. Avoid sending the same quote down two paths.
+@api|Forward to a custom API
+A custom API is an HTTPS endpoint on another service that receives submitted answers. It can sit behind a normal public page or a private agent form.
++Set up the receiver
+1 Select *Delivery → Custom API*. Choose *Website form* if a visitor fills in the form. Keep private agent access for a trusted calling server.
+2 Provide the receiver’s HTTPS address under *Destination URL* in setup. Add its bearer token only if required. On Node the variables are ~CUSTOM_URL~ and ~CUSTOM_KEY~.
+3 Your receiver should accept JSON, validate the answers, recognise repeat submission IDs and return a 2xx response after accepting the record. A retry with the same ID must not create a second record.
++Example for a Contact form
+~{
+~  "submissionId": "38a6ce6b-0a57-4b19-9f1f-2ffc96ddc973",
+~  "answers": {
+~    "name": "Test Visitor",
+~    "email": "visitor@example.org",
+~    "details": "Please send a brochure."
+~  }
+~}
+4 Replace the example keys with the actual field keys in your project. Submit once and compare the saved record with the answers. Check *Manager → Delivery log* and the receiver’s log.
+>For a private client, the code examples include Node.js, Python, PHP, Ruby, cURL and JSON schema. The generated example describes how to call the installed handler. Your team supplies the receiving API.
+@node|Install on Node.js
+Use this alternative to the PHP installer when you have a Node.js 24 server. Run one form per dedicated HTTPS origin and one server process per installation.
+1 In *Install*, choose *Node.js 24* and set the form server origin, for example ~https://forms.example.com~. Download the ZIP. Keep the setup code and project copy offline.
+2 Extract the application into a private directory outside the document root. From that directory install the dependencies. Create a private environment file or set equivalent values in the hosting panel.
+~npm install --omit=dev
+~cp .env.example .env
+~chmod 600 .env
+3 Edit ~.env~ before starting. Set ~SITE_ORIGIN~ to the exact HTTPS origin without a trailing slash. Use the port and binding your host expects. Set all variables listed for the chosen delivery, payment and spam options. Never commit the environment file.
+4 Run ~npm start~ with your process manager. Serve only the included server through HTTPS. Preserve writable private ~manager/~, ~versions/~ and ~payments/~ directories across restarts. Keep the service accessible after you close the terminal.
+5 Test ~/~ for a public page or ~/submit~ for private calls. Register at ~/maintain~ with the maintenance code. Node webhooks use ~/submit?payment=stripe~ or ~/submit?payment=paypal~. Follow ~PAYMENTS.md~.
++Link across different origins
+On the linked installation, set ~MANAGER_ORIGIN~ to the exact main dashboard origin without a path or trailing slash. Restart Node. For PHP, back up the private ~config.php~ first and add the following entry inside its returned array, using your own trusted origin.
+~'MANAGER_ORIGIN' => 'https://forms.example.com',
+#Help and checks
+@trouble|Troubleshoot an installation
+Start with the part that failed. For a paid enquiry, always check the provider record before requesting another payment.
+|What you see|What to check next
+|Download ZIP is disabled|Read the warning above it. Check duplicate field keys, missing choices, the folder name, domain format and the selected payment method.
+|404 or the wrong website|Check the actual domain and folder. Look for a nested public_html folder. Private chat APIs have a submit endpoint instead of a visitor page.
+|Private folder error|Confirm the two matching folder names. The private folder belongs beside public_html. Ask the host for private PHP read and write access.
+|Invalid or expired code|Match the ZIP to the uploaded files. INSTALL-CODE opens PHP setup. MAINTENANCE-CODE creates the owner. If already registered, sign in. For expired initial setup, start in a fresh folder.
+|SMTP login failed|Check full mailbox login, provider password, outgoing host and port. Check whether your provider requires an app password. [Mailbox setup](#smtp)
+|Form fails to start|Open the direct form URL. Check that form.js and submit.php come from one ZIP, setup is complete and the correct origin is configured. Wait out the spam delay.
+|Success but no notification|Look in spam and the Manager delivery log. Confirm destination and customer email mappings. For Desk, check the business and review queue. Look for a pending payment.
+|Payment not confirmed|Keep the reference. Check webhook URL, mode, signing secret or webhook ID and the exact subscribed events. [Payment recovery](#orders)
+|Cannot sign in or link|Check your phone clock, use a fresh code or wait ten minutes after failed attempts. Verify the allowed origin. Generate a new pairing code. [Account recovery](#recovery)
+@launch|Launch checklist
+Use this checklist on a test page before replacing an existing contact button or payment link. Check each destination you enabled.
++Website
+- The correct form opens over HTTPS on a computer and a phone. Its longest step, error messages and success state fit the page.
+- Required fields, optional branches, back navigation and spam protection behave as expected. The customer can complete every valid path.
+- No ZIP, recovery code, server key, password or private configuration is publicly accessible. PHP setup has been removed after successful installation.
++Delivery
+- A single unique test creates one record in each intended destination. Email replies address the customer. An enabled confirmation arrives exactly once.
+- Quote totals and sample PDFs match your prices and terms. Each enabled payment provider has passed its own sandbox test and webhook check.
+- The live payment installation uses live settings and a matching live webhook. Old payment installations remain available for pending orders.
++Ownership
+- The owner has signed out and back in. Recovery codes are stored securely. Optional two-factor access and linked forms have been tested where enabled.
+- The retention settings match your privacy notice. Your project and full private backup are stored separately. You have a tested way to restore the previous page.
+>Need help? Record the form address, installation type, time, exact error and a redacted reference. Remove all keys, personal details, authentication codes and customer answers from screenshots.

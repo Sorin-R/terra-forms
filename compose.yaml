@@ -1,0 +1,36 @@
+name: terra-forms-generator
+services:
+  studio:
+    build: .
+    ports:
+      - "127.0.0.1:4325:8080"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
+  checks:
+    profiles: [test]
+    build:
+      context: .
+      target: checks
+    network_mode: none
+    volumes:
+      - ./test-results:/app/test-results:ro
+    read_only: true
+    tmpfs: ["/tmp"]
+    environment:
+      HOME: /tmp
+      NODE_ENV: test
+  phpchecks:
+    profiles: [test]
+    build:
+      context: .
+      target: phpchecks
+    network_mode: none
+    volumes:
+      - ./test-results:/app/test-results:ro
+    tmpfs: ["/tmp", "/var/www", "/var/log/apache2"]
