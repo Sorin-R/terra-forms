@@ -4,7 +4,7 @@
 
 Create a contact form, calculate a project quote or take a one-time payment. Download a PHP or Node.js package and install it on your website. Terra Forms is free and open source, with no account or subscription required.
 
-[**Open the builder**](https://forms.terraconnect.co.uk/) · [Installation guide](https://forms.terraconnect.co.uk/docs/) · [Request professional installation](https://terraconnect.co.uk/terra-forms-installation/) · [MIT licence](LICENSE)
+[**Terra Forms overview**](https://terraconnect.co.uk/terra-forms/) · [Open the builder](https://forms.terraconnect.co.uk/) · [Installation guide](https://forms.terraconnect.co.uk/docs/) · [Request professional installation](https://terraconnect.co.uk/terra-forms/#installation) · [MIT licence](LICENSE)
 
 ![Terra Forms builder showing the starter templates and local workspace](docs/images/builder.png)
 
@@ -17,7 +17,7 @@ Create a contact form, calculate a project quote or take a one-time payment. Dow
 5. Follow the [installation guide](https://forms.terraconnect.co.uk/docs/#download). Configure credentials on your server, submit a test and check the destination.
 6. In Manager, choose **Forms → Embed form** to copy the embed code. You can also keep an existing website form and map its fields to your new handler.
 
-**Prefer someone else to set it up?** Terra Connect offers optional, paid installation, email setup and delivery testing. [Request a quote](https://terraconnect.co.uk/terra-forms-installation/). You keep the code and hosting. Please leave passwords and API keys out of the request.
+**Prefer someone else to set it up?** Terra Connect offers optional, paid installation, email setup and delivery testing. [Request a quote](https://terraconnect.co.uk/terra-forms/#installation). You keep the code and hosting. Please leave passwords and API keys out of the request.
 
 ## What you can build
 
